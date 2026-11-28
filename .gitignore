@@ -1,0 +1,18 @@
+# Folders npm and the build create (never upload these)
+/node_modules
+/build
+
+# Secret settings (never upload these)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs and system files
+npm-debug.log*
+.DS_Store
+
+# Firebase Admin service-account credentials (never commit)
+*service-account*.json
+*firebase-adminsdk*.json

@@ -1,0 +1,14 @@
+# Folder npm creates (never upload this)
+node_modules/
+
+# Secret settings and keys (never upload these)
+.env
+serviceAccount*.json
+
+# Logs and system files
+*.log
+.DS_Store
+
+# Firebase Admin service-account credentials (never commit)
+*service-account*.json
+*firebase-adminsdk*.json

@@ -1,0 +1,102 @@
+/* =========================================================
+   PAUSE BUDDY — playful version of the PAUSE brand for children (5–12)
+   Soft lavender, light blue, soft green. Fun but calm.
+   Applied only inside .buddy-theme so adult pages are unaffected.
+   ========================================================= */
+
+.buddy-theme {
+  --b-lavender: #f0eafe;
+  --b-lavender-strong: #dccdf8;
+  --b-blue: #e8f3ff;
+  --b-blue-strong: #c9e2fb;
+  --b-green: #e3f4ea;
+  --b-green-strong: #bfe5cd;
+  --b-cream: #fff9f0;
+  --b-ink: #2f2747;
+  --b-purple: #7546b8;
+
+  font-family: "Nunito", var(--font-body);
+  font-size: 1.05rem;
+  color: var(--b-ink);
+  background: linear-gradient(180deg, var(--b-lavender) 0%, var(--b-blue) 100%);
+  border-radius: 28px;
+  padding: 20px;
+}
+.buddy-theme h1,
+.buddy-theme h2,
+.buddy-theme h3 {
+  font-family: "Nunito", var(--font-body);
+  font-weight: 800;
+  color: var(--b-ink);
+}
+
+.buddy-brand { display: flex; align-items: center; justify-content: space-between; }
+.buddy-hero { display: flex; align-items: center; gap: 14px; }
+.buddy-hero svg { flex-shrink: 0; }
+
+.buddy-card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(117, 70, 184, 0.1);
+}
+
+/* Big, clear voice / text choice */
+.buddy-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+.buddy-mode {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  min-height: 96px;
+  padding: 14px 8px;
+  border-radius: 20px;
+  border: 2px solid transparent;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--b-ink);
+  cursor: pointer;
+}
+.buddy-mode.talk { background: var(--b-lavender); }
+.buddy-mode.type { background: var(--b-blue); }
+.buddy-mode[aria-pressed="true"] { border-color: var(--b-purple); }
+
+.buddy-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.buddy-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  min-height: 120px;
+  padding: 16px 10px;
+  border-radius: 24px;
+  font-weight: 800;
+  text-align: center;
+  color: var(--b-ink);
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(117, 70, 184, 0.08);
+}
+.buddy-tile .tile-blob {
+  display: grid; place-items: center;
+  width: 56px; height: 56px; border-radius: 18px;
+}
+.buddy-tile:nth-child(1) .tile-blob { background: var(--b-lavender-strong); }
+.buddy-tile:nth-child(2) .tile-blob { background: var(--b-blue-strong); }
+.buddy-tile:nth-child(3) .tile-blob { background: var(--b-green-strong); }
+.buddy-tile:nth-child(4) .tile-blob { background: #fbe3c8; }
+
+.adult-help-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%;
+  min-height: 64px;
+  border-radius: 22px;
+  border: none;
+  background: #d9534a;
+  color: #fff;
+  font-family: "Nunito", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(217, 83, 74, 0.3);
+  cursor: pointer;
+}
+.adult-help-btn:active { transform: scale(0.98); }
+
+/* Keep Buddy's colours the same in dark mode */
+.buddy-theme .logo { color: var(--purple-deep) !important; }
+.buddy-theme .chip { background: #fff; color: var(--b-purple); }
+.buddy-theme .muted { color: #5f5775; }
