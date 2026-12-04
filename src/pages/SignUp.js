@@ -5,9 +5,6 @@ import AuthLayout from "../components/layout/AuthLayout";
 import PasswordInput from "../components/ui/PasswordInput";
 import { useProfile } from "../context/ProfileContext";
 import { ROLES, getRole } from "../config/roles";
-import { createUserWithEmailAndPassword, updateProfile as updateAuthProfile } from "firebase/auth";
-import { doc, setDoc } from "firebase/firestore";
-import { auth, db } from "../firebase";
 
 // Sign-up has two steps:
 //   1. "Who are you?"  -> choose a role (caregiver, household member, just me)
@@ -40,7 +37,6 @@ export default function SignUp() {
   const [step, setStep] = useState(preselected ? 2 : 1);
   const [form, setForm] = useState({ fullName: "", email: "", password: "", confirm: "", adult: false, consent: false });
   const [errors, setErrors] = useState({});
-  const [submitting, setSubmitting] = useState(false);
   const navigate = useNavigate();
   const { updateProfile } = useProfile();
 
@@ -52,38 +48,21 @@ export default function SignUp() {
   const update = (field) => (e) =>
     setForm({ ...form, [field]: e.target.type === "checkbox" ? e.target.checked : e.target.value });
 
-  async function handleSubmit(e) {
+  function handleSubmit(e) {
     e.preventDefault();
     const found = validate(form);
     setErrors(found);
     if (Object.keys(found).length === 0) {
-      setSubmitting(true);
-      try {
-        const credential = await createUserWithEmailAndPassword(auth, form.email.trim(), form.password);
-        await updateAuthProfile(credential.user, { displayName: form.fullName.trim() });
-        const initialProfile = {
-          fullName: form.fullName.trim(),
-          email: form.email.trim().toLowerCase(),
-          role: role.id,
-          experiences: role.experiences,
-          householdChoice: role.householdDefault,
-          onboardingComplete: false,
-          createdAt: new Date().toISOString(),
-        };
-        await setDoc(doc(db, "users", credential.user.uid), initialProfile);
-        updateProfile(initialProfile);
-        navigate("/onboarding");
-      } catch (error) {
-        const messages = {
-          "auth/email-already-in-use": "An account already exists with this email. Please sign in.",
-          "auth/weak-password": "Please choose a stronger password.",
-          "auth/invalid-email": "Please enter a valid email address.",
-          "auth/operation-not-allowed": "Email and password sign-up is not enabled in Firebase Authentication.",
-        };
-        setErrors({ form: messages[error.code] || "We couldn't create your account. Please try again." });
-      } finally {
-        setSubmitting(false);
-      }
+      // Phase 4 adds the real Firebase account creation here, before onboarding.
+      // The password is never stored by the app; Firebase handles it.
+      updateProfile({
+        fullName: form.fullName.trim(),
+        role: role.id,
+        experiences: role.experiences,
+        householdChoice: role.householdDefault,
+        onboardingComplete: false,
+      });
+      navigate("/onboarding");
     }
   }
 
@@ -152,7 +131,6 @@ export default function SignUp() {
         <button type="button" className="btn btn-ghost small" onClick={() => setStep(1)}>Change</button>
       </div>
 
-      {errors.form && <div className="alert alert-error" role="alert">{errors.form}</div>}
       <form onSubmit={handleSubmit} noValidate>
         <div className="field">
           <label htmlFor="fullName">Full name</label>
@@ -184,7 +162,7 @@ export default function SignUp() {
         </label>
         {errors.consent && <p className="field-error" style={{ marginTop: -8 }}>{errors.consent}</p>}
 
-        <button type="submit" className="btn btn-primary btn-block" disabled={submitting}>{submitting ? "Creating account…" : "Create account"}</button>
+        <button type="submit" className="btn btn-primary btn-block">Create account</button>
       </form>
 
       <p className="auth-switch">Already have an account? <Link to="/signin">Sign in</Link></p>

@@ -4,9 +4,6 @@ import { UserRound, Smile, Heart, House, GraduationCap } from "lucide-react";
 import AuthLayout from "../components/layout/AuthLayout";
 import PasswordInput from "../components/ui/PasswordInput";
 import BuddyCharacter from "../components/ui/BuddyCharacter";
-import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth } from "../firebase";
-import { useNavigate } from "react-router-dom";
 
 // Two tabs:
 //  Adult - email and password (caregivers, household members, "just me")
@@ -38,10 +35,8 @@ export default function SignIn() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  const [submitting, setSubmitting] = useState(false);
-  const navigate = useNavigate();
 
-  async function handleSubmit(e) {
+  function handleSubmit(e) {
     e.preventDefault();
     setNotice("");
     if (!email || !password) {
@@ -49,21 +44,8 @@ export default function SignIn() {
       return;
     }
     setError("");
-    setSubmitting(true);
-    try {
-      await signInWithEmailAndPassword(auth, email.trim(), password);
-      navigate("/app", { replace: true });
-    } catch (error) {
-      const messages = {
-        "auth/invalid-credential": "Email or password is incorrect.",
-        "auth/user-not-found": "No account was found for this email.",
-        "auth/wrong-password": "Email or password is incorrect.",
-        "auth/too-many-requests": "Too many attempts. Please wait and try again.",
-      };
-      setError(messages[error.code] || "We couldn't sign you in. Please try again.");
-    } finally {
-      setSubmitting(false);
-    }
+    // Real sign-in with Firebase is connected in Phase 4.
+    setNotice("Sign-in connects to Firebase in Phase 4.");
   }
 
   return (
@@ -94,7 +76,7 @@ export default function SignIn() {
             <p className="small" style={{ textAlign: "right", marginTop: -6 }}>
               <Link to="/forgot-password">Forgot password?</Link>
             </p>
-            <button type="submit" className="btn btn-primary btn-block" disabled={submitting}>{submitting ? "Signing in…" : "Sign in"}</button>
+            <button type="submit" className="btn btn-primary btn-block">Sign in</button>
           </form>
 
           <p className="auth-switch">New to PAUSE? <Link to="/signup">Create an account</Link></p>

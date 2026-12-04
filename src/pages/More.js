@@ -1,17 +1,9 @@
 import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { sections } from "../config/navigation";
-import { signOut } from "firebase/auth";
-import { auth } from "../firebase";
-import { useNavigate } from "react-router-dom";
 
 // The "More" tab on phones: links to every other page
 export default function More() {
-  const navigate = useNavigate();
-  async function handleSignOut() {
-    await signOut(auth);
-    navigate("/", { replace: true });
-  }
   return (
     <div className="stack">
       <h1>More</h1>
@@ -31,7 +23,6 @@ export default function More() {
           </div>
         </section>
       ))}
-      <button type="button" className="btn btn-secondary btn-block" onClick={handleSignOut}>Sign out</button>
     </div>
   );
 }

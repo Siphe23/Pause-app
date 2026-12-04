@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { ListChecks, CalendarDays, Users, HandHeart, Scale, Sparkles } from "lucide-react";
 import PageHeader from "../components/ui/PageHeader";
 import EmptyState from "../components/ui/EmptyState";
+import ChatPanel from "../components/ui/ChatPanel";
+import { useProfile } from "../context/ProfileContext";
 
 const tiles = [
   { to: "/app/tasks", label: "Household tasks", text: "Create, assign and complete", icon: ListChecks },
@@ -10,6 +12,7 @@ const tiles = [
 ];
 
 export default function HomePage() {
+  const { profile } = useProfile();
   return (
     <div className="stack">
       <PageHeader
@@ -35,14 +38,21 @@ export default function HomePage() {
         ))}
       </div>
 
+      <section className="card">
+        <div className="card-header"><h3><Sparkles size={20} /> Ask PAUSE HOME</h3></div>
+        <ChatPanel
+          mode="home"
+          title="Chat with PAUSE HOME"
+          language={profile.language}
+          intro="Tell me who does what at home and I'll suggest fairer ways to share it."
+          suggestions={["Share chores fairly", "Plan a care handover", "Plan our week"]}
+        />
+      </section>
+
       <div className="grid grid-2">
         <section className="card">
           <div className="card-header"><h3><Scale size={20} /> Fair share</h3></div>
           <EmptyState title="Who's doing what" text="See how tasks are spread across members and spot overloaded schedules." phase={6} />
-        </section>
-        <section className="card">
-          <div className="card-header"><h3><Sparkles size={20} /> AI suggestions</h3></div>
-          <EmptyState title="Rebalance the week" text="PAUSE HOME will suggest fairer ways to share responsibilities." phase={8} />
         </section>
       </div>
     </div>

@@ -7,7 +7,7 @@ const cors = require("cors");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
 const healthRoutes = require("./routes/health");
-const meRoutes = require("./routes/me");
+const aiRoutes = require("./routes/ai");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -19,7 +19,7 @@ app.use(express.json({ limit: "100kb" })); // read JSON bodies, reject huge ones
 app.use("/api", rateLimit({ windowMs: 60 * 1000, max: 60 })); // max 60 requests/minute per user
 
 app.use("/api/health", healthRoutes);
-app.use("/api/me", meRoutes);
+app.use("/api/ai", aiRoutes);
 
 // Unknown routes
 app.use((req, res) => res.status(404).json({ error: "Not found" }));

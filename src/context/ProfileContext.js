@@ -1,15 +1,17 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { onAuthStateChanged } from "firebase/auth";
-import { doc, getDoc, setDoc } from "firebase/firestore";
-import { auth, db } from "../firebase";
+
+// Holds the user's onboarding answers so every page can read them.
+// For now the answers are kept on this device only.
+// In Phase 4 they are saved to the user's Firestore profile instead.
+
+const STORAGE_KEY = "pause-profile-draft";
 
 export const defaultProfile = {
   fullName: "",
-  email: "",
-  role: "",
-  experiences: [],
+  role: "", // "caregiver", "member" or "individual" (see src/config/roles.js)
+  experiences: [], // "her", "home", "buddy"
   language: "English",
-  interaction: "text",
+  interaction: "text", // "voice" or "text"
   goals: [],
   customGoal: "",
   dayStart: "07:00",
@@ -17,62 +19,46 @@ export const defaultProfile = {
   busyTimes: [],
   reminders: { morning: true, midday: false, evening: true },
   responsibilities: [],
-  householdChoice: "",
+  householdChoice: "", // "create", "join" or "later"
   household: { name: "", type: "", inviteCode: "" },
   children: [],
   onboardingComplete: false,
 };
 
+function loadDraft() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved ? { ...defaultProfile, ...JSON.parse(saved) } : defaultProfile;
+  } catch {
+    return defaultProfile;
+  }
+}
+
 const ProfileContext = createContext(null);
 
 export function ProfileProvider({ children }) {
-  const [user, setUser] = useState(null);
-  const [authLoading, setAuthLoading] = useState(true);
-  const [profile, setProfile] = useState(defaultProfile);
-  const [profileLoading, setProfileLoading] = useState(false);
+  const [profile, setProfile] = useState(loadDraft);
 
-  useEffect(() => onAuthStateChanged(auth, async (firebaseUser) => {
-    setUser(firebaseUser);
-    setAuthLoading(false);
-    if (!firebaseUser) {
-      setProfile(defaultProfile);
-      setProfileLoading(false);
-      return;
-    }
-    setProfileLoading(true);
+  useEffect(() => {
     try {
-      const snapshot = await getDoc(doc(db, "users", firebaseUser.uid));
-      const saved = snapshot.exists() ? snapshot.data() : {};
-      setProfile({ ...defaultProfile, ...saved, email: firebaseUser.email || saved.email || "" });
-    } catch (error) {
-      console.error("Could not load PAUSE profile:", error);
-      setProfile({ ...defaultProfile, fullName: firebaseUser.displayName || "", email: firebaseUser.email || "" });
-    } finally {
-      setProfileLoading(false);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+    } catch {
+      /* storage not available — the app still works for this visit */
     }
-  }), []);
+  }, [profile]);
 
-  const updateProfile = (changes) => {
-    const next = { ...profile, ...changes };
-    setProfile(next);
-    if (user) {
-      setDoc(doc(db, "users", user.uid), {
-        ...next,
-        email: user.email || next.email || "",
-        updatedAt: new Date().toISOString(),
-      }, { merge: true }).catch((error) => console.error("Profile save failed:", error));
-    }
-  };
-
+  // Merge new answers into the profile, e.g. updateProfile({ language: "isiZulu" })
+  const updateProfile = (changes) => setProfile((current) => ({ ...current, ...changes }));
   const resetProfile = () => setProfile(defaultProfile);
 
   return (
-    <ProfileContext.Provider value={{ user, authLoading, profileLoading, profile, updateProfile, resetProfile }}>
+    <ProfileContext.Provider value={{ profile, updateProfile, resetProfile }}>
       {children}
     </ProfileContext.Provider>
   );
 }
 
+// Use this inside any page: const { profile, updateProfile } = useProfile();
 export function useProfile() {
   const value = useContext(ProfileContext);
   if (!value) throw new Error("useProfile must be used inside <ProfileProvider>");

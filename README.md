@@ -46,32 +46,6 @@ Documents/
 
 Logo: a heart holding two rounded pause bars — `src/components/ui/Logo.js`.
 
-## Firebase setup
-
-The React app now uses Firebase Authentication and Cloud Firestore for adult accounts and personal profiles.
-
-1. In Firebase Console, open project `pause-app-a7a06`.
-2. Enable **Authentication → Sign-in method → Email/Password**.
-3. Create a **Cloud Firestore** database.
-4. Copy `.env.example` to `.env` in `pause-app/`. It contains the web-app configuration supplied for this project.
-5. In Firestore **Rules**, publish the contents of `firestore.rules`.
-6. Install dependencies with `npm install` in `pause-app/` and start the app.
-
-The current Firestore rules permit a signed-in user to access only `/users/{their own uid}`. Household, task, calendar and child-profile collections are intentionally denied until their data model and role-based rules have been designed and tested. Do not loosen the rules to `allow read, write: if true`.
-
-### Backend token verification
-
-The Express backend has a protected `GET /api/me` endpoint. It expects `Authorization: Bearer <Firebase ID token>` and verifies the token with Firebase Admin.
-
-For the backend:
-1. Create/download a Firebase service-account JSON from **Project settings → Service accounts**.
-2. Keep it outside the source tree and never commit it.
-3. Copy `pause-server/.env.example` to `pause-server/.env`.
-4. Set `GOOGLE_APPLICATION_CREDENTIALS` to the absolute path of that JSON file.
-5. Set `FIREBASE_PROJECT_ID=pause-app-a7a06`, then run `npm install` and `npm run dev` in `pause-server/`.
-
-The service-account file is a private server credential. Never put it in `pause-app/`, a browser bundle, GitHub, or a shared ZIP.
-
 ## Run it
 
 You need **Node.js 18 or newer** (https://nodejs.org — the "LTS" version).
@@ -99,7 +73,7 @@ Opens at http://localhost:3000. On your phone (same Wi-Fi), open the "On Your Ne
 | 1 | Project structure | ✅ Done |
 | 2 | Design system, logo, navigation, responsive layouts | ✅ Done |
 | 3 | Onboarding flow | ✅ Done |
-| 4 | Firebase Authentication + Firestore personal profiles | Integrated in this update; configure Firebase Console to test |
+| 4 | Firebase Authentication + profiles | Next |
 | 5 | Households, invitations, permissions | |
 | 6 | Tasks, calendar, goals, notifications | |
 | 7 | PAUSE HER voice companion | |

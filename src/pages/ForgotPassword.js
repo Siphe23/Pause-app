@@ -2,8 +2,6 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Mail, ShieldCheck } from "lucide-react";
 import AuthLayout from "../components/layout/AuthLayout";
-import { sendPasswordResetEmail } from "firebase/auth";
-import { auth } from "../firebase";
 
 const aside = {
   eyebrow: "Account help",
@@ -20,21 +18,15 @@ export default function ForgotPassword() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
-  async function handleSubmit(e) {
+  function handleSubmit(e) {
     e.preventDefault();
     if (!/^\S+@\S+\.\S+$/.test(email)) {
       setError("Please enter a valid email address.");
       return;
     }
     setError("");
-    try {
-      await sendPasswordResetEmail(auth, email.trim());
-      setMessage("If an account exists for this email, a password reset link has been sent.");
-    } catch (error) {
-      setError(error.code === "auth/user-not-found"
-        ? "No account was found for this email."
-        : "We couldn't send the reset email. Please try again.");
-    }
+    // Firebase's password reset email is connected in Phase 4.
+    setMessage("Password reset emails connect to Firebase in Phase 4.");
   }
 
   return (

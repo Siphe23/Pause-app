@@ -2,7 +2,6 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import AppShell from "./components/layout/AppShell";
 import { ProfileProvider } from "./context/ProfileContext";
 import Onboarding from "./pages/onboarding/Onboarding";
-import ProtectedRoute from "./components/layout/ProtectedRoute";
 
 import Welcome from "./pages/Welcome";
 import SignUp from "./pages/SignUp";
@@ -38,10 +37,11 @@ export default function App() {
           <Route path="/terms" element={<Legal type="terms" />} />
           <Route path="/privacy-notice" element={<Legal type="privacy" />} />
 
-          {/* Onboarding and app pages require a Firebase-authenticated adult account. */}
-          <Route element={<ProtectedRoute />}>
-            <Route path="/onboarding" element={<Onboarding />} />
-            <Route path="/app" element={<AppShell />}>
+          {/* Setup steps after sign-up */}
+          <Route path="/onboarding" element={<Onboarding />} />
+
+          {/* App pages. In Phase 4 these become sign-in protected. */}
+          <Route path="/app" element={<AppShell />}>
             <Route index element={<Dashboard />} />
             <Route path="her" element={<Her />} />
             <Route path="home" element={<HomePage />} />
@@ -56,7 +56,6 @@ export default function App() {
             <Route path="privacy" element={<Privacy />} />
             <Route path="profile" element={<Profile />} />
             <Route path="more" element={<More />} />
-            </Route>
           </Route>
 
           <Route path="*" element={<NotFound />} />

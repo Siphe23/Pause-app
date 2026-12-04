@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { BookOpen, Calculator, FlaskConical, Sparkles, HandHelping, Mic, MessageCircle } from "lucide-react";
 import Logo from "../components/ui/Logo";
 import BuddyCharacter from "../components/ui/BuddyCharacter";
+import ChatPanel from "../components/ui/ChatPanel";
+import { useProfile } from "../context/ProfileContext";
 import "../styles/buddy.css";
 
 const activities = [
@@ -13,7 +15,9 @@ const activities = [
 ];
 
 export default function Buddy() {
-  const [mode, setMode] = useState("talk");
+  const [mode, setMode] = useState("type");
+  const { profile } = useProfile();
+  const child = profile.children && profile.children[0];
 
   return (
     <div className="buddy-theme stack">
@@ -40,9 +44,22 @@ export default function Buddy() {
             <MessageCircle size={30} /> Type
           </button>
         </div>
-        <p className="small" style={{ marginTop: 12, marginBottom: 0 }}>
-          Buddy chat opens in Phase 9, after a grown-up sets up your profile.
-        </p>
+        {mode === "talk" ? (
+          <p className="small" style={{ marginTop: 12, marginBottom: 0 }}>
+            Talking to Buddy is coming soon. For now, tap Type.
+          </p>
+        ) : (
+          <div style={{ marginTop: 12 }}>
+            <ChatPanel
+              mode="buddy"
+              title="Chat with Buddy"
+              language={child ? child.language : "English"}
+              ageGroup={child ? child.ageGroup : ""}
+              intro="Hi! What would you like to learn today?"
+              suggestions={["Help me with maths", "Tell me a short story", "Why is the sky blue?", "Help me spell"]}
+            />
+          </div>
+        )}
       </div>
 
       <div className="buddy-tiles">

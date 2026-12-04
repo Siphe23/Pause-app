@@ -8,7 +8,3 @@ serviceAccount*.json
 # Logs and system files
 *.log
 .DS_Store
-
-# Firebase Admin service-account credentials (never commit)
-*service-account*.json
-*firebase-adminsdk*.json
