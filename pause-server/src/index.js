@@ -32,4 +32,7 @@ app.use((err, req, res, next) => {
 
 app.listen(PORT, () => {
   console.log(`PAUSE server running on http://localhost:${PORT}`);
+  console.log(process.env.AI_API_KEY && process.env.AI_PROVIDER
+    ? `AI ready: ${process.env.AI_PROVIDER} (open /api/ai/status to check)`
+    : "AI NOT set up: add AI_PROVIDER and AI_API_KEY to pause-server/.env, then restart");
 });

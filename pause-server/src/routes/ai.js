@@ -9,6 +9,18 @@ const router = express.Router();
 // Phase 4 adds Firebase sign-in checks here so only signed-in people can call it.
 router.use(rateLimit({ windowMs: 60 * 1000, max: 20, message: { error: "Too many messages. Please wait a moment." } }));
 
+// GET /api/ai/status  -> open http://localhost:5000/api/ai/status in your browser
+// to check the AI is set up. It never shows the key.
+router.get("/status", (req, res) => {
+  const provider = (process.env.AI_PROVIDER || "").toLowerCase();
+  res.json({
+    routeInstalled: true,
+    provider: provider || null,
+    keySet: Boolean(process.env.AI_API_KEY),
+    model: process.env.AI_MODEL || (provider === "openai" ? "gpt-4o-mini" : "gemini-2.5-flash"),
+  });
+});
+
 const MAX_MESSAGES = 12; // only the recent conversation is sent
 const MAX_CHARS = 1000; // per message
 

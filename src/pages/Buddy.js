@@ -15,7 +15,7 @@ const activities = [
 ];
 
 export default function Buddy() {
-  const [mode, setMode] = useState("type");
+  const [mode, setMode] = useState("talk");
   const { profile } = useProfile();
   const child = profile.children && profile.children[0];
 
@@ -44,22 +44,19 @@ export default function Buddy() {
             <MessageCircle size={30} /> Type
           </button>
         </div>
-        {mode === "talk" ? (
-          <p className="small" style={{ marginTop: 12, marginBottom: 0 }}>
-            Talking to Buddy is coming soon. For now, tap Type.
-          </p>
-        ) : (
-          <div style={{ marginTop: 12 }}>
-            <ChatPanel
-              mode="buddy"
-              title="Chat with Buddy"
-              language={child ? child.language : "English"}
-              ageGroup={child ? child.ageGroup : ""}
-              intro="Hi! What would you like to learn today?"
-              suggestions={["Help me with maths", "Tell me a short story", "Why is the sky blue?", "Help me spell"]}
-            />
-          </div>
-        )}
+        <div style={{ marginTop: 12 }}>
+          <ChatPanel
+            key={mode}
+            mode="buddy"
+            title="Chat with Buddy"
+            autoSpeak={mode === "talk"}
+            voice={mode === "talk"}
+            language={child ? child.language : "English"}
+            ageGroup={child ? child.ageGroup : ""}
+            intro={mode === "talk" ? "Tap the big microphone and tell me what you want to learn!" : "Hi! Type what you would like to learn today."}
+            suggestions={["Help me with maths", "Tell me a short story", "Why is the sky blue?", "Help me spell"]}
+          />
+        </div>
       </div>
 
       <div className="buddy-tiles">

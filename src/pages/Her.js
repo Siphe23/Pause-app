@@ -19,11 +19,9 @@ export default function Her() {
         mode="her"
         title="Chat with PAUSE HER"
         language={profile.language}
-        intro="Hi, I'm PAUSE HER. Tell me what's on your mind, or pick a place to start."
+        intro="Hi, I'm PAUSE HER. Type below, or tap the microphone and talk to me."
         suggestions={["Plan my day", "I need time to study", "I'm feeling overwhelmed", "Help me take a break"]}
       />
-      <p className="muted small" style={{ margin: 0 }}>Voice (the microphone, only when you press it) is the next step. For now you can type.</p>
-
       <div className="grid grid-2">
         <section className="card">
           <div className="card-header"><h3><Target size={20} /> Goals I'm working on</h3></div>

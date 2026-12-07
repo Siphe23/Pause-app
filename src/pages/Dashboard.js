@@ -45,7 +45,7 @@ export default function Dashboard() {
         <Link to="/app/her" className="card card-feature quick-talk">
           <span className="mic-orb"><Mic size={26} /></span>
           <span>
-            <strong style={{ display: "block", fontSize: "1.1rem" }}>Talk to PAUSE</strong>
+            <strong style={{ display: "block", fontSize: "1.1rem" }}>Chat with PAUSE</strong>
             <span className="muted small" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><Mic size={14} /> Voice or <MessageCircle size={14} /> text with PAUSE HER</span>
           </span>
         </Link>
